@@ -6,6 +6,8 @@ All notable changes to ffmpegHUD are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Added
 - Commands for MacHUD's search bar and Shortcuts page: Show ffmpegHUD (`⌃⌥F`) and Cancel All ffmpeg Jobs (with confirmation).
 
