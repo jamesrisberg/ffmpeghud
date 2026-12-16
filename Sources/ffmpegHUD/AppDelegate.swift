@@ -8,7 +8,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var panel: PanelController!
     private var statusItem: NSStatusItem!
     private var control: ControlHost!
-    static let toggleHotKey = HUDHotKey(key: "f", modifiers: ["control", "option"])
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         HUDEditMenu.install(appName: "ffmpegHUD")
@@ -29,10 +28,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             control.router.menuProvider = { [weak self] in self?.statusItem?.menu }
             // menuBar.consumed is kept in <home>/menubar.json, so FFMPEGHUD_HOME isolates it too.
             HUDStatusItemPolicy.attach(statusItem, appID: control.manifest.id, store: .home(AppEnvironment.baseDirectory))
-            if AppEnvironment.hotKeysEnabled {
-                if HUDHotKeyCenter.shared.register(Self.toggleHotKey, onPress: { [weak self] in self?.panel.toggle() }) == nil {
-                    model.show("⌃⌥F is taken by another app; use the menu bar icon", error: true)
-                }
+            // Shortcuts are the manifest's `commands`. MacHUD hosts them while running; on its
+            // own, ffmpegHUD registers its defaults and runs them through its router.
+            let hotKeys = HUDCommandHotKeys.attach(HUDCommandRunner(router: control.router),
+                                                   enabled: AppEnvironment.hotKeysEnabled)
+            if !hotKeys.failed.isEmpty {
+                model.show("⌃⌥F is taken by another app; use the menu bar icon", error: true)
             }
         }
         // `--preset <id>`: start on that preset. `--drop <path>`: start with that file dropped.

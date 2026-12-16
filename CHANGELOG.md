@@ -6,6 +6,23 @@ All notable changes to ffmpegHUD are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Commands for MacHUD's search bar and Shortcuts page: Show ffmpegHUD (`⌃⌥F`) and Cancel All ffmpeg Jobs (with confirmation).
+
+### Changed
+- MacHUD now manages ffmpegHUD's shortcut while running; ffmpegHUD falls back to its default `⌃⌥F` when run standalone (HUDKit contract 0.6).
+
+## [0.3.4] - 2026-11-14
+
+### Changed
+- Updated shared window handling with HUDKit 0.5.3.
+
+## [0.3.3] - 2026-11-14
+
+### Fixed
+- Panels recover onto the current desktop when macOS leaves them on another desktop,
+  while keeping keyboard focus in the app you are using.
+
 ## [0.3.2] - 2026-10-29
 
 ### Fixed

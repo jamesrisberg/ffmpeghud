@@ -16,6 +16,14 @@ final class ControlHost: HUDPanelHost {
         HUDManifest.Panel(id: panelID, title: "ffmpeg", symbol: "film.stack",
                           defaultSize: HUDSize(PanelController.fullSize), compactSize: HUDSize(PanelController.compactSize),
                           capabilities: ["acceptsFileDrop"], verbs: verbs, settingsSchema: "settings.json", kind: .hover, order: 3),
+    ], commands: [
+        HUDCommand(id: "toggle", title: "Show ffmpegHUD", help: "Show or hide the ffmpegHUD panel.", panel: panelID,
+                   hotkey: HUDHotKey(key: "f", modifiers: ["control", "option"]),
+                   keywords: ["video", "audio", "convert", "gif", "compress", "trim"]),
+        HUDCommand(id: "cancel-all", title: "Cancel All ffmpeg Jobs",
+                   help: "Stop all queued and running ffmpeg jobs and remove partial outputs.",
+                   action: "cancel", args: ["all": "1"], confirm: true,
+                   keywords: ["stop", "abort", "queue", "video"]),
     ])
 
     /// `action run` arguments that are not preset fields.

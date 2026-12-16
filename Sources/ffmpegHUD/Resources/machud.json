@@ -15,5 +15,24 @@
       "settingsSchema": "settings.json",
       "order": 3
     }
+  ],
+  "commands": [
+    {
+      "id": "toggle",
+      "title": "Show ffmpegHUD",
+      "help": "Show or hide the ffmpegHUD panel.",
+      "panel": "tools",
+      "hotkey": {"key": "f", "modifiers": ["control", "option"]},
+      "keywords": ["video", "audio", "convert", "gif", "compress", "trim"]
+    },
+    {
+      "id": "cancel-all",
+      "title": "Cancel All ffmpeg Jobs",
+      "help": "Stop all queued and running ffmpeg jobs and remove partial outputs.",
+      "action": "cancel",
+      "args": {"all": "1"},
+      "confirm": true,
+      "keywords": ["stop", "abort", "queue", "video"]
+    }
   ]
 }

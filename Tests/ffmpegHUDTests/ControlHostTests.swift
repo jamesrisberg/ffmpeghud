@@ -210,4 +210,42 @@ final class ControlHostTests: XCTestCase {
         XCTAssertEqual(send("action", ["name": "snapshot", "path": path])["ok"] as? Bool, true)
         XCTAssertTrue(FileManager.default.fileExists(atPath: path))
     }
+
+    func testCommandHotKeysRegistersManifestChordsAndReportsInHello() throws {
+        var registered: [UInt32: HUDHotKey] = [:]
+        var nextID: UInt32 = 1
+        let registrar = HUDCommandHotKeys.Registrar(
+            register: { chord, _, _ in
+                let id = nextID
+                nextID += 1
+                registered[id] = chord
+                return id
+            },
+            unregister: { registered.removeValue(forKey: $0) }
+        )
+        let hostURL = dir.appendingPathComponent("host.json")
+
+        let hotKeys = HUDCommandHotKeys(runner: HUDCommandRunner(router: control.router),
+                                        enabled: true, hostURL: hostURL,
+                                        isAlive: { _ in true }, registrar: registrar)
+        control.router.commandHotKeys = hotKeys
+        hotKeys.start()
+        defer { hotKeys.stop() }
+
+        let expectedChords = ControlHost.builtinManifest.usableCommands.compactMap { $0.hotkey?.canonical }
+        XCTAssertEqual(registered.values.map(\.canonical), expectedChords)
+        XCTAssertEqual(registered.values.map(\.canonical), [HUDHotKey(key: "f", modifiers: ["control", "option"]).canonical])
+
+        let state = try XCTUnwrap(HUDCommandHotKeys.State(reply: send("hello", [:])))
+        XCTAssertEqual(state.registered, ["toggle"])
+        XCTAssertFalse(state.hosted)
+
+        try HUDMenuHost(pid: getpid() + 1, bundleID: "com.jrisberg.machud", hostsMenus: true, hostsHotkeys: true)
+            .write(to: hostURL)
+        hotKeys.evaluate()
+        XCTAssertTrue(registered.isEmpty)
+        let hostedState = try XCTUnwrap(HUDCommandHotKeys.State(reply: send("hello", [:])))
+        XCTAssertTrue(hostedState.hosted)
+        XCTAssertTrue(hostedState.hasReleased)
+    }
 }
