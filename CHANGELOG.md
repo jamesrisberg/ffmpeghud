@@ -6,6 +6,12 @@ All notable changes to ffmpegHUD are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Commands for MacHUD's search bar and Shortcuts page: Show ffmpegHUD (`⌃⌥F`) and Cancel All ffmpeg Jobs (with confirmation).
+
+### Changed
+- MacHUD now manages ffmpegHUD's shortcut while running; ffmpegHUD falls back to its default `⌃⌥F` when run standalone (HUDKit contract 0.6).
+
 ## [0.3.4] - 2026-11-14
 
 ### Changed

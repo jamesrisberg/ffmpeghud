@@ -13,7 +13,10 @@ This page lists what ffmpegHUD adds.
 
 - Manifest: `Sources/ffmpegHUD/Resources/machud.json`: app `xyz.machud.ffmpeghud`, socket `ffmpeghud`, one panel
   `tools` (`kind: hover`, symbol `film.stack`, default 640x500, compact 44x44, capability
-  `acceptsFileDrop`, settings schema `settings.json`, dock `order` 3: after Scratch and Stash).
+  `acceptsFileDrop`, settings schema `settings.json`, dock `order` 3: after Scratch and Stash),
+  plus `commands` (`toggle` with default shortcut `⌃⌥F`, and `cancel-all` with `confirm: true`).
+  Shortcuts are registered through `HUDCommandHotKeys` so MacHUD hosts them while running and
+  ffmpegHUD falls back to its manifest defaults when standalone.
 - Hover: MacHUD shows the panel while the pointer is over its dock button and hides it on
   leave. `panel show`/`hide`/`toggle` fade in 0.22 s / out 0.18 s and keep the last frame and
   mode; a socket show never activates ffmpegHUD, and only `reason=click`/`summon` makes the
