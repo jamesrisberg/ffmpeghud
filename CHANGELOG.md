@@ -6,6 +6,11 @@ All notable changes to ffmpegHUD are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-20
+
+### Fixed
+- Rebuilt against HUDKit 0.6.1 (`HUDParking.restFrame` now anchors oversized frames to the top edge so the drag bar stays reachable).
+
 ## [0.4.0] - 2026-12-16
 
 ### Added
